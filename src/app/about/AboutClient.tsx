@@ -7,6 +7,7 @@ import PhotoGallery from "./PhotoGallery";
 import Appharu from "@/public/appharu.svg";
 import Stockinerary from "@/public/stockinerary.svg";
 import TechHimalaya from "@/public/tech-himalaya.svg";
+import OAN from "@/public/oan.png";
 import Image from "next/image";
 import { FiArrowUpRight } from "react-icons/fi";
 import {
@@ -23,21 +24,28 @@ const AboutClient = () => {
       name: "Appharu",
       image: Appharu,
       position: "Full-Stack Developer",
-      duration: "2022 - Now",
+      duration: "2021 - 2023",
       link: "https://www.appharu.com/",
     },
     {
       name: "Stockinerary",
       image: Stockinerary,
       position: "React Native Developer",
-      duration: "2023 - Now",
+      duration: "2023 - 2024",
       link: "https://stockinerary.com/",
+    },
+    {
+      name: "OAN Solutions LLC",
+      image: OAN,
+      position: "Full Stack Developer",
+      duration: "2024 - 2025",
+      link: "#",
     },
     {
       name: "Tech Himalaya",
       image: TechHimalaya,
-      position: "React | NextJS Developer",
-      duration: "2021 - 2022",
+      position: "Senior Full Stack Engineer",
+      duration: "2025 - Present",
       link: "https://techhimalaya.com/",
     },
   ];
