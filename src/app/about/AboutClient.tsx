@@ -1,7 +1,11 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { animationContainer, animationItemVariants } from "@/common/constants";
+import {
+  animationContainer,
+  animationItemVariants,
+  CV_FILE,
+} from "@/common/constants";
 import AchievementCards from "./AchievementCards";
 
 import Appharu from "@/public/appharu.svg";
@@ -9,9 +13,10 @@ import Stockinerary from "@/public/stockinerary.svg";
 import TechHimalaya from "@/public/tech-himalaya.svg";
 import Aikon from "@/public/aikon.png";
 import Image from "next/image";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import {
   BsEnvelopeAtFill,
+  BsFileEarmarkPersonFill,
   BsGithub,
   BsLinkedin,
 } from "react-icons/bs";
@@ -207,6 +212,15 @@ const AboutClient = () => {
                   </Link>
                 );
               })}
+              <a
+                href={CV_FILE}
+                download
+                className="flex items-center gap-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors border dark:border-neutral-800 px-4 py-4"
+              >
+                <BsFileEarmarkPersonFill className="text-xl" />
+                <span>CV</span>
+                <FiDownload className="ms-auto text-lg" />
+              </a>
               <Link
                 href={"/social-links"}
                 className="col-span-2 mt-2 flex gap-1 items-center text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 hover:dark:text-neutral-300 transition-colors"

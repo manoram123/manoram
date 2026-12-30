@@ -1,7 +1,7 @@
 export type ProjectType = {
   name: string;
   date: string;
-  link: string;
+  link?: string;
   slug: string;
   node?: {
     title?: string;

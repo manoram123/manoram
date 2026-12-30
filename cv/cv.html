@@ -1,0 +1,265 @@
+<!doctype html>
+<!--
+  The CV that visitors download. After editing, save it as a PDF again from the
+  project folder:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --virtual-time-budget=10000 --print-to-pdf=public/Manoram-Baudel-CV.pdf "file://$PWD/cv/cv.html"
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Manoram Baudel, Senior Full Stack Engineer: CV</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 210mm;
+        height: 297mm;
+        padding: 11mm 16mm 10mm;
+        font: 400 8.7pt/1.42 Inter, sans-serif;
+        color: #2b2f36;
+      }
+      a {
+        color: #1a73e8;
+        text-decoration: none;
+      }
+      h1 {
+        font-size: 24pt;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: #111;
+      }
+      .role {
+        margin-top: 0.8mm;
+        font-size: 12pt;
+        font-weight: 500;
+        color: #1d4fbf;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .contact {
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 0.6mm 8mm;
+        font-size: 8.7pt;
+        white-space: nowrap;
+      }
+      .contact :last-child {
+        grid-column: span 2;
+      }
+      h2 {
+        margin-bottom: 1.6mm;
+        padding-bottom: 0.7mm;
+        border-bottom: 0.75pt solid #b9c0cb;
+        font-size: 11.5pt;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #1d4fbf;
+      }
+      .job + .job {
+        margin-top: 2.4mm;
+      }
+      .line {
+        display: flex;
+        justify-content: space-between;
+        gap: 6mm;
+      }
+      h3 {
+        font-size: 10pt;
+        font-weight: 700;
+        line-height: 1.4;
+        color: #111;
+      }
+      .when {
+        flex-shrink: 0;
+        font-weight: 500;
+        color: #111;
+      }
+      .where {
+        font-weight: 500;
+        color: #59606c;
+      }
+      ul {
+        margin-top: 0.8mm;
+        padding-left: 4mm;
+      }
+      li {
+        margin-top: 0.5mm;
+      }
+      .scope {
+        margin-top: 0.8mm;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: 33mm 1fr;
+        row-gap: 0.8mm;
+      }
+      dt,
+      b {
+        font-weight: 600;
+        color: #111;
+      }
+      .projects a {
+        white-space: nowrap;
+      }
+      .projects .line + .line {
+        margin-top: 0.8mm;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Manoram Baudel</h1>
+        <p class="role">Senior Full Stack Engineer</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:baudelmanoram123@gmail.com">baudelmanoram123@gmail.com</a>
+        <span>Kathmandu, Nepal</span>
+        <a href="https://github.com/manoram123">github.com/manoram123</a>
+        <a href="https://manoram.vercel.app">manoram.vercel.app</a>
+        <a href="https://www.linkedin.com/in/manoram-baudel-6158b91b9/">linkedin.com/in/manoram-baudel-6158b91b9</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>
+        Senior full stack engineer with five years of experience delivering web
+        and mobile products end to end: interface design, application code, APIs
+        and the infrastructure they run on. At Aikon, built the web application
+        of an AI-powered B2B trading platform, along with the search, AI agent
+        and messaging systems behind it. Works AI-first: writes the
+        specification, delegates implementation to coding agents and reviews
+        every change before it ships.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="line">
+          <h3>Senior Full Stack Engineer</h3>
+          <p class="when">2025 – Present</p>
+        </div>
+        <p class="where">Tech Himalaya, Kathmandu, Nepal</p>
+        <ul>
+          <li>Deliver client web applications across the full stack, including projects for government bodies and NGOs.</li>
+          <li>Delivered a sports website on Next.js with a Django back end, engineered for performance and usability.</li>
+          <li>Design and build reusable website templates.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="line">
+          <h3>Full Stack Engineer</h3>
+          <p class="when">2024 – Present</p>
+        </div>
+        <p class="where">Aikon (OAN Solutions LLC), Miami, Florida</p>
+        <p class="scope">
+          Aikon is an AI-powered B2B platform where electronics wholesalers
+          trade worldwide, on web, iOS and Android. Responsible for its web
+          application, and for the APIs, infrastructure and internal tools
+          shared by all three apps.
+        </p>
+        <ul>
+          <li>Built the web application (<a href="https://web.aikon.app">web.aikon.app</a>), extending a mobile product to the browser with offers, messaging, alerts and the AI assistant, and sign-in by scanning a QR code from the mobile app.</li>
+          <li>Designed the AI integration on the Model Context Protocol (MCP), exposing platform actions as tools so an AI agent can find stock, publish offers and set alerts from a plain-language request.</li>
+          <li>Built typo-tolerant offer search on Algolia, so traders reach the right listing within a few keystrokes.</li>
+          <li>Connected the platform to WhatsApp through Meta’s Cloud API, turning an offer typed as an ordinary message into a structured listing that other traders can filter and find.</li>
+          <li>Design and maintain the APIs behind the web, iOS and Android apps, working closely with the mobile team.</li>
+          <li>Run the services in Docker on DigitalOcean, with responsibility for deployments and production infrastructure.</li>
+          <li>Build the internal dashboards the team uses to manage the platform, and provide technical leadership to its engineers.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="line">
+          <h3>React Native Developer</h3>
+          <p class="when">2023 – 2024</p>
+        </div>
+        <p class="where">Stockinerary, Remote</p>
+        <ul>
+          <li>Developed the Stockinerary stock market app in React Native, with a team of mobile developers and designers.</li>
+          <li>Built a portfolio website with Next.js.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="line">
+          <h3>Full-Stack Developer</h3>
+          <p class="when">2021 – 2023</p>
+        </div>
+        <p class="where">Appharu Pvt. Ltd., Kathmandu, Nepal</p>
+        <ul>
+          <li>Designed website templates in Figma and built them with React, Node.js, Bootstrap and Tailwind CSS.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="projects">
+      <h2>Projects</h2>
+      <div class="line">
+        <p><b>Aikon:</b> AI-powered platform for wholesale electronics on web, iOS and Android (<a href="https://aikon.app">aikon.app</a>)</p>
+        <p class="when">2024 – Present</p>
+      </div>
+      <div class="line">
+        <p><b>EStore:</b> online store for digital game keys, built with Next.js, Node.js and PostgreSQL (<a href="https://estorediz.com">estorediz.com</a>)</p>
+        <p class="when">2024</p>
+      </div>
+      <div class="line">
+        <p><b>Stockinerary:</b> mobile app for managing stocks and investments, built with React Native (<a href="https://stockinerary.com">stockinerary.com</a>)</p>
+        <p class="when">2023</p>
+      </div>
+      <div class="line">
+        <p><b>Jyotish Bigyan:</b> online platform connecting people worldwide with Nepali astrologers</p>
+        <p class="when">2023</p>
+      </div>
+      <div class="line">
+        <p><b>Nepal Sports:</b> sports portal with live scores, match updates and news (<a href="https://nepalsportz.com">nepalsportz.com</a>)</p>
+        <p class="when">2021</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical skills</h2>
+      <dl class="skills">
+        <dt>Web and mobile</dt>
+        <dd>React, Next.js and TypeScript for the web; React Native for mobile; interface design in Figma</dd>
+        <dt>APIs and data</dt>
+        <dd>API design and development with Node.js, NestJS and Django; Strapi; PostgreSQL and MongoDB</dd>
+        <dt>AI and search</dt>
+        <dd>AI agents and tool integration through MCP; Algolia search; AI-assisted development</dd>
+        <dt>Infrastructure</dt>
+        <dd>Docker, DigitalOcean and Vercel; GitHub; WhatsApp integration through Meta’s Cloud API</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="line">
+        <h3>BSc (Hons) Computing</h3>
+        <p class="when">2019 – 2022</p>
+      </div>
+      <p class="where">Coventry University, at Softwarica College, Kathmandu, Nepal</p>
+    </section>
+  </body>
+</html>

@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { BsMortarboard } from "react-icons/bs";
-import { FiArrowUpRight, FiMapPin } from "react-icons/fi";
-import { animationItemVariants } from "@/common/constants";
+import { FiArrowUpRight, FiDownload, FiMapPin } from "react-icons/fi";
+import { animationItemVariants, CV_FILE } from "@/common/constants";
 import ProfileImage from "@/public/images/manoram.jpg";
 import { Stage, STAGES } from "./Stages";
 
@@ -111,13 +111,20 @@ const Hero = () => {
               </p>
             </div>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-3 xl:max-w-[21rem]">
             <Link
               href="/projects"
               className="rounded-full bg-neutral-900 px-5 py-3 font-semibold text-white outline-none transition-colors hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-[#2457d6] focus-visible:ring-offset-2 dark:bg-white dark:text-neutral-900 dark:ring-offset-neutral-950 dark:hover:bg-neutral-300"
             >
               See my work
             </Link>
+            <a
+              href={CV_FILE}
+              download
+              className="flex items-center gap-2 rounded-full bg-neutral-100 px-5 py-3 font-semibold outline-none transition-colors hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-[#2457d6] focus-visible:ring-offset-2 dark:bg-neutral-800 dark:ring-offset-neutral-950 dark:hover:bg-neutral-700"
+            >
+              <FiDownload aria-hidden="true" /> Download CV
+            </a>
             <Link
               href="/social-links"
               className="flex items-center gap-1 rounded-full px-3 py-3 text-neutral-500 transition-colors hover:text-neutral-700 dark:text-neutral-400 hover:dark:text-neutral-300"

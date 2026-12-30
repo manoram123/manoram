@@ -24,7 +24,7 @@ export const PROJECTS: Array<ProjectType> = [
   {
     name: "EStore: E-Commerce Web Appplication",
     slug: "estore-e-commerce-web-appplication",
-    link: "https://estore-nepal.vercel.app",
+    link: "https://www.estorediz.com",
     date: "2024",
   },
   {
@@ -36,7 +36,6 @@ export const PROJECTS: Array<ProjectType> = [
   {
     name: "Jyotish Bigyan",
     slug: "jyotish-bigyan",
-    link: "https://jyotishbigyan.com",
     date: "2023",
   },
   {

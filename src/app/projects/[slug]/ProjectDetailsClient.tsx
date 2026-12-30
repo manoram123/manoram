@@ -34,19 +34,23 @@ const ProjectDetailsClient: React.FC<ProjectDetailClientProps> = ({
                 className="text-base flex items-center gap-2"
               >
                 <span>{project.date}</span>
-                <span className="text-neutral-500 dark:text-neutral-400 text-xs">
-                  &#x2022;
-                </span>
-                <Link
-                  href={project.link}
-                  target="_blank"
-                  className="text-sm flex items-center gap-1 text-neutral-500 dark:text-neutral hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors"
-                >
-                  <span>
-                    <FiArrowUpRight className="text-lg" />
-                  </span>
-                  <span>Visit Project</span>
-                </Link>
+                {project.link && (
+                  <>
+                    <span className="text-neutral-500 dark:text-neutral-400 text-xs">
+                      &#x2022;
+                    </span>
+                    <Link
+                      href={project.link}
+                      target="_blank"
+                      className="text-sm flex items-center gap-1 text-[#1a73e8] underline-offset-4 hover:underline dark:text-[#7ab2f7]"
+                    >
+                      <span>
+                        <FiArrowUpRight className="text-lg" />
+                      </span>
+                      <span>Visit Project</span>
+                    </Link>
+                  </>
+                )}
               </motion.p>
               <motion.h1
                 variants={animationItemVariants}

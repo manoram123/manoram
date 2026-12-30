@@ -83,7 +83,7 @@ const AikonShowcase = () => {
             <Link
               href="https://aikon.app"
               target="_blank"
-              className="flex items-center gap-1 text-sm text-neutral-500 transition-colors hover:text-neutral-700 dark:hover:text-neutral-300"
+              className="flex items-center gap-1 text-sm text-[#1a73e8] underline-offset-4 hover:underline dark:text-[#7ab2f7]"
             >
               <FiArrowUpRight className="text-lg" />
               Visit Project

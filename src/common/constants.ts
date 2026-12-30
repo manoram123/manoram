@@ -20,3 +20,6 @@ export const animationItemVariants = {
   initial: { y: 14, opacity: 0 },
   animate: { y: 0, opacity: 1 },
 };
+
+// Made from cv/cv.html, which explains how to update it.
+export const CV_FILE = "/Manoram-Baudel-CV.pdf";
