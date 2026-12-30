@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { animationContainer, animationItemVariants } from "@/common/constants";
 import { BlogType } from "@/types/blog";
 import { FiBook, FiChevronLeft } from "react-icons/fi";
-import Markdown from "react-markdown";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
@@ -58,14 +57,8 @@ const BlogDetailsClient: React.FC<BlogDetailsClientProps> = ({ blog }) => {
             <motion.div
               variants={animationItemVariants}
               className="content text-lg"
-            >
-              <Markdown>
-                {blog.node.content.markdown
-                  .replace(/align="center"/g, "")
-                  .replace(/align="left"/g, "")
-                  .replace(/align="right"/g, "")}
-              </Markdown>
-            </motion.div>
+              dangerouslySetInnerHTML={{ __html: blog.node.content.html }}
+            />
 
             <motion.div variants={animationItemVariants}>
               <p className="mb-6">Tags</p>

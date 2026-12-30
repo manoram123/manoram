@@ -8,7 +8,7 @@ import { BlogType } from "@/types/blog";
 import HoverImage from "@/components/HoverImage";
 
 type BlogClientProps = {
-  blogs: Array<BlogType>;
+  blogs?: Array<BlogType>;
 };
 
 const BlogClient: React.FC<BlogClientProps> = ({ blogs }) => {

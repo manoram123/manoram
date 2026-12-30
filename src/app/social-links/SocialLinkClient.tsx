@@ -11,7 +11,6 @@ import {
   BsDribbble,
   BsEnvelopeAtFill,
   BsGithub,
-  BsInstagram,
   BsLinkedin,
 } from "react-icons/bs";
 
@@ -31,11 +30,6 @@ const SocialLinkClient = () => {
       name: "LinkedIn",
       link: "https://www.linkedin.com/in/manoram-baudel-6158b91b9/",
       icon: <BsLinkedin />,
-    },
-    {
-      name: "Instagram",
-      link: "https://www.instagram.com/manoram_baudel/",
-      icon: <BsInstagram />,
     },
     {
       name: "Dribbble",

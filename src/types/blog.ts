@@ -3,10 +3,10 @@ export type BlogType = {
     title: string;
     slug: string;
     brief: string;
-    content: { markdown: string };
-    publishedAt: Date;
+    content: { html: string };
+    publishedAt: string;
     coverImage: {
-      url: string;
+      url?: string;
     };
     author: {
       name: string;
@@ -14,7 +14,6 @@ export type BlogType = {
       profilePicture: string;
     };
     readTimeInMinutes: number;
-    views: number;
     tags: Array<{
       name: string;
     }>;

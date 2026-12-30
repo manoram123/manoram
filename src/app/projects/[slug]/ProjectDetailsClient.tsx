@@ -3,17 +3,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import { animationContainer, animationItemVariants } from "@/common/constants";
 import { BlogType } from "@/types/blog";
+import { ProjectType } from "@/types/project";
 import Link from "next/link";
 import { FiArrowUpRight, FiChevronLeft } from "react-icons/fi";
 import { useRouter } from "next/navigation";
-import Markdown from "react-markdown";
-type ProjectType = {
-  name: string;
-  slug: string;
-  link: string;
-  date: string;
-};
-
 type ProjectDetailClientProps = {
   project?: ProjectType;
   blog?: BlogType;
@@ -67,17 +60,8 @@ const ProjectDetailsClient: React.FC<ProjectDetailClientProps> = ({
                 <motion.div
                   variants={animationItemVariants}
                   className="text-lg content tracking-tight leading-snug"
-                >
-                  <Markdown>
-                    {blog.node.content.markdown
-                      .replace(/align="center"/g, "")
-                      .replace(/align="left"/g, "")
-                      .replace(/align="right"/g, "")}
-                  </Markdown>
-                  {/* <ReactMarkdown remarkPlugins={[gfm]}>
-                    {blog.node.content.markdown}
-                  </ReactMarkdown> */}
-                </motion.div>
+                  dangerouslySetInnerHTML={{ __html: blog.node.content.html }}
+                />
 
                 <motion.div variants={animationItemVariants}>
                   <p className="mb-6">Tags</p>

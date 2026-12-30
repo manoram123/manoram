@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import Placeholder from "@/public/images/placeholder.jpg";
 
 const HoverImage: React.FC<{ blog: BlogType }> = ({ blog }) => {
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
@@ -45,7 +46,7 @@ const HoverImage: React.FC<{ blog: BlogType }> = ({ blog }) => {
         <Image
           className="h-28 w-28 object-cover rounded-lg block md:hidden"
           priority
-          src={blog.node.coverImage.url}
+          src={blog.node.coverImage.url || Placeholder}
           height={500}
           width={500}
           alt={blog.node.title}
@@ -55,7 +56,7 @@ const HoverImage: React.FC<{ blog: BlogType }> = ({ blog }) => {
         <motion.img
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          src={blog.node.coverImage.url}
+          src={blog.node.coverImage.url || Placeholder.src}
           className={`h-48 w-62 absolute rounded-md z-10 object-cover hidden md:block`}
           style={{
             transform: `translate(10%, -110%) translate(${cursorPosition.x}px, ${cursorPosition.y}px)`,

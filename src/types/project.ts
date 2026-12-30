@@ -7,8 +7,8 @@ export type ProjectType = {
     title?: string;
     slug?: string;
     brief?: string;
-    content?: { markdown: string };
-    publishedAt?: Date;
+    content?: { html: string };
+    publishedAt?: string;
     coverImage?: {
       url?: string;
     };
@@ -17,7 +17,6 @@ export type ProjectType = {
       profilePicture?: string;
     };
     readTimeInMinutes?: number;
-    views?: number;
     tags?: Array<{
       name?: string;
     }>;

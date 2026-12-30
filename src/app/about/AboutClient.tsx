@@ -2,27 +2,30 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { animationContainer, animationItemVariants } from "@/common/constants";
-import PhotoGallery from "./PhotoGallery";
+import AchievementCards from "./AchievementCards";
 
 import Appharu from "@/public/appharu.svg";
 import Stockinerary from "@/public/stockinerary.svg";
 import TechHimalaya from "@/public/tech-himalaya.svg";
-import OAN from "@/public/oan.png";
+import Aikon from "@/public/aikon.png";
 import Image from "next/image";
 import { FiArrowUpRight } from "react-icons/fi";
 import {
   BsEnvelopeAtFill,
   BsGithub,
-  BsInstagram,
   BsLinkedin,
 } from "react-icons/bs";
 import Link from "next/link";
+
+// Lifts navy logos to a readable blue on the dark tiles.
+const NAVY_LOGO = "dark:brightness-[2.6] dark:saturate-100";
 
 const AboutClient = () => {
   const works = [
     {
       name: "Appharu",
       image: Appharu,
+      imageClassName: NAVY_LOGO,
       position: "Full-Stack Developer",
       duration: "2021 - 2023",
       link: "https://www.appharu.com/",
@@ -30,20 +33,23 @@ const AboutClient = () => {
     {
       name: "Stockinerary",
       image: Stockinerary,
+      imageClassName: NAVY_LOGO,
       position: "React Native Developer",
       duration: "2023 - 2024",
       link: "https://stockinerary.com/",
     },
     {
-      name: "OAN Solutions LLC",
-      image: OAN,
-      position: "Full Stack Developer",
-      duration: "2024 - 2025",
-      link: "#",
+      name: "Aikon, OAN Solutions LLC",
+      image: Aikon,
+      position: "Full Stack Engineer",
+      duration: "2024 - Present",
+      link: "https://aikon.app/",
     },
     {
       name: "Tech Himalaya",
       image: TechHimalaya,
+      // Gentler than NAVY_LOGO, so the sun in the logo stays red.
+      imageClassName: "dark:brightness-200",
       position: "Senior Full Stack Engineer",
       duration: "2025 - Present",
       link: "https://techhimalaya.com/",
@@ -65,11 +71,6 @@ const AboutClient = () => {
       name: "LinkedIn",
       link: "https://www.linkedin.com/in/manoram-baudel-6158b91b9/",
       icon: <BsLinkedin />,
-    },
-    {
-      name: "Instagram",
-      link: "https://www.instagram.com/manoram_baudel/",
-      icon: <BsInstagram />,
     },
   ];
 
@@ -96,7 +97,7 @@ const AboutClient = () => {
           </motion.p>
         </div>
 
-        <PhotoGallery />
+        <AchievementCards works={works} />
 
         <motion.div
           variants={animationItemVariants}
@@ -107,15 +108,18 @@ const AboutClient = () => {
           </p>
           <div className="col-span-4 md:col-span-2 tracking-wider">
             <p className="">
-              I'm a dedicated web developer, passionate about creating polished
-              websites using cutting-edge technologies. During work hours, I
-              focus on seamlessly blending creativity and technical precision.
-              My approach reflects a commitment to excellence in both the
-              digital and personal spheres.
+              I'm a full-stack developer who also designs the interfaces I
+              build. Since 2021 I've worked on web and mobile products with four
+              teams, and I'm now a senior engineer at Tech Himalaya.
             </p>
             <p className="mt-3">
-              Off-duty, you'll find me strategically navigating video games or
-              refining my discipline through music practice.
+              AI has changed how I work. Coding agents do more of the typing, so
+              I spend my time where judgment matters: deciding what to build,
+              shaping the architecture, reviewing the code and getting the small
+              details of an interface right.
+            </p>
+            <p className="mt-3">
+              Off the clock, I'm playing video games or practicing music.
             </p>
           </div>
         </motion.div>
@@ -129,10 +133,11 @@ const AboutClient = () => {
           </p>
           <div className="col-span-4 md:col-span-2 tracking-wider flex flex-col gap-6">
             <p className="">
-              Over my web development journey across various companies, I've
-              honed my skills in creating dynamic and user-friendly websites,
-              adapting to diverse tech stacks and contributing to the success of
-              each team I've been a part of.
+              My career began in full-stack web development, expanded into
+              mobile with React Native, and has grown into a senior engineering
+              role. At Aikon, a B2B platform for wholesale electronics, I work
+              alongside the mobile team, building and maintaining the APIs,
+              infrastructure and custom dashboards behind the product.
             </p>
             <div className="flex flex-col gap-6 group hover:text-neutral-400 dark:hover:text-neutral-500 transition-colors">
               {works.map((work, ind) => {
@@ -146,7 +151,9 @@ const AboutClient = () => {
                   >
                     <div className="flex items-center justify-center border dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 rounded-lg h-14 w-14">
                       <Image
-                        className="object-cover saturate-200 group-hover:opacity-50 group-hover/item:opacity-100 transition-opacity"
+                        className={`object-cover saturate-200 group-hover:opacity-50 group-hover/item:!opacity-100 transition-opacity ${
+                          work.imageClassName ?? ""
+                        }`}
                         src={work.image}
                         height={42}
                         width={42}
