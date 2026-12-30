@@ -5,8 +5,8 @@ import Link from "next/link";
 import { animationContainer, animationItemVariants } from "@/common/constants";
 import { BlogType } from "@/types/blog";
 import { ProjectType } from "@/types/project";
-import HoverImage from "@/components/HoverImage";
 import Hero from "./_home/Hero";
+import RecentPosts from "./_home/RecentPosts";
 import SelectedWork from "./_home/SelectedWork";
 import Strengths from "./_home/Strengths";
 
@@ -41,35 +41,23 @@ const HomeClient: React.FC<HomeProps> = ({ blogs, projects }) => {
             <Strengths />
           </section>
 
-          <div className={`${CONTAINER} mt-20 md:mt-28`}>
-            <motion.div variants={animationItemVariants}>
-              {blogs && blogs.length > 0 ? (
-                <div className="flex flex-col gap-12">
-                  <p className="text-neutral-500 dark:text-neutral-400">
-                    Recent Posts
-                  </p>
-                  <div className="flex flex-col gap-8">
-                    {blogs.map((blog) => {
-                      return <HoverImage key={blog.node.slug} blog={blog} />;
-                    })}
-                    <div className="flex">
-                      <Link
-                        href={"/blog"}
-                        className="flex gap-1 hover:gap-2 items-center text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 hover:dark:text-neutral-300 transition-all"
-                      >
-                        View All
-                        <FiChevronRight className="text-lg" />
-                      </Link>
-                    </div>
-                  </div>
+          {blogs && blogs.length > 0 && (
+            <section className={`${CONTAINER} mt-20 md:mt-28`}>
+              <motion.div variants={animationItemVariants}>
+                <div className="flex items-baseline justify-between">
+                  <h2 className={HEADING}>Recent posts</h2>
+                  <Link
+                    href="/blog"
+                    className="flex items-center gap-1 text-neutral-500 transition-all hover:gap-2 hover:text-neutral-700 dark:text-neutral-400 hover:dark:text-neutral-300"
+                  >
+                    View all
+                    <FiChevronRight aria-hidden="true" className="text-lg" />
+                  </Link>
                 </div>
-              ) : (
-                <p className="text-neutral-400 dark:text-neutral-600 italic">
-                  No Recent Posts
-                </p>
-              )}
-            </motion.div>
-          </div>
+                <RecentPosts blogs={blogs} />
+              </motion.div>
+            </section>
+          )}
         </motion.div>
       </MotionConfig>
     </main>
