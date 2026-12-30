@@ -1,19 +1,19 @@
 import React from "react";
 import BlogClient from "./BlogClient";
-import { fetchPosts } from "@/helper/fetchBlog";
+import { fetchBlogPosts, fetchOpenings } from "@/helper/blogPosts";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blogs | Manoram Baudel",
-  description: "Recent blog posts.",
+  title: "Blog | Manoram Baudel",
+  description: "Notes on animation, working with AI and building for the web.",
 };
 
 const page = async () => {
-  const blogs = await fetchPosts("portfolio blog", 6);
+  const blogs = await fetchBlogPosts();
   return (
     <div>
       <div className="px-5 md:px-0 md:w-3/5 mx-auto">
-        <BlogClient blogs={blogs} />
+        <BlogClient blogs={blogs} openings={fetchOpenings()} />
       </div>
     </div>
   );

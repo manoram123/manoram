@@ -5,13 +5,19 @@ import { BlogType } from "@/types/blog";
 const FEED_URL = "https://manoram.hashnode.dev/rss.xml";
 
 // The feed only gives the author's name.
-const AUTHOR = {
+export const AUTHOR = {
   username: "SPYDEi",
   profilePicture:
     "https://cdn.hashnode.com/res/hashnode/image/upload/v1699325457638/bfd6db80-aa1d-46b2-94fe-4e873236c32d.jpeg",
 };
 
 const WORDS_PER_MINUTE = 200;
+
+export const readingTime = (text: string) =>
+  Math.max(
+    1,
+    Math.ceil(text.split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE)
+  );
 
 const CDATA = /<!\[CDATA\[([\s\S]*?)\]\]>/g;
 
@@ -32,7 +38,6 @@ const readTags = (item: string, tag: string) =>
 const parsePost = (item: string): BlogType => {
   const read = (tag: string) => readTags(item, tag)[0] ?? "";
   const html = read("content:encoded");
-  const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean);
 
   return {
     node: {
@@ -43,10 +48,7 @@ const parsePost = (item: string): BlogType => {
       publishedAt: new Date(read("pubDate")).toISOString(),
       coverImage: { url: item.match(/<enclosure url="([^"]+)"/)?.[1] },
       author: { name: read("dc:creator"), ...AUTHOR },
-      readTimeInMinutes: Math.max(
-        1,
-        Math.ceil(words.length / WORDS_PER_MINUTE)
-      ),
+      readTimeInMinutes: readingTime(html.replace(/<[^>]+>/g, " ")),
       tags: readTags(item, "category").map((name) => ({ name })),
     },
   };
